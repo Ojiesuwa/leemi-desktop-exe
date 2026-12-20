@@ -1,0 +1,61 @@
+.main-page {
+  background-color: #000;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-page video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scripture-render {
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 5vh 5vw; /* viewport units so vertical padding isn't tied to width */
+}
+
+.scripture-render .verse {
+  width: 100%;
+  margin: 0;
+  flex: 0 0 auto; /* stop flexbox from shrinking the paragraph while measuring */
+  text-align: center;
+  line-height: 1.25;
+  text-wrap: balance;
+  font-weight: 700;
+  overflow-wrap: break-word; /* long words wrap instead of overflowing */
+  white-space: pre-line; /* respects \n in song verses */
+  color: #fff;
+  text-shadow:
+    -0.04em -0.04em 0 #000,
+    0.04em -0.04em 0 #000,
+    -0.04em 0.04em 0 #000,
+    0.04em 0.04em 0 #000,
+    0 0 0.15em rgba(0, 0, 0, 0.8); /* soft glow behind for extra legibility */
+
+  /* your global `* { transition: 0.2s ease }` would animate font-size and
+     break the measuring, so it's switched off here */
+  transition: none;
+}
+
+.scripture-render .ref {
+  flex: 0 0 auto;
+  margin: 15px 0 0;
+  font-size: 1.9vw;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: none;
+}
